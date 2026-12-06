@@ -126,6 +126,15 @@
                 </div>
               </div>
               <div class="setting-item">
+                <div><span>{{ $t('forwardingRules') }}</span></div>
+                <div class="forward">
+                  <span>{{ setting.ruleType === 0 ? $t('forwardAll') : $t('rules') }}</span>
+                  <el-button class="opt-button" size="small" type="primary" @click="openForwardRules">
+                    <Icon icon="fluent:settings-48-regular" width="18" height="18"/>
+                  </el-button>
+                </div>
+              </div>
+              <div class="setting-item">
                 <div>
                   <span>{{ $t('autoRefresh') }}</span>
                   <el-tooltip effect="dark" :content="$t('autoRefreshDesc')">
@@ -224,15 +233,6 @@
                 <div class="forward">
                   <span>{{ setting.forwardStatus === 0 ? $t('enabled') : $t('disabled') }}</span>
                   <el-button class="opt-button" size="small" type="primary" @click="openThirdEmailSetting">
-                    <Icon icon="fluent:settings-48-regular" width="18" height="18"/>
-                  </el-button>
-                </div>
-              </div>
-              <div class="setting-item">
-                <div><span>{{ $t('forwardingRules') }}</span></div>
-                <div class="forward">
-                  <span>{{ setting.ruleType === 0 ? $t('forwardAll') : $t('rules') }}</span>
-                  <el-button class="opt-button" size="small" type="primary" @click="openForwardRules">
                     <Icon icon="fluent:settings-48-regular" width="18" height="18"/>
                   </el-button>
                 </div>
@@ -1016,6 +1016,10 @@ function forwardEmailSave() {
 
 
 function ruleEmailSave() {
+  if (ruleType.value === 1 && ruleEmail.value.length === 0) {
+    ElMessage({message: t('ruleEmailEmpty'), type: 'warning'})
+    return
+  }
   const form = {
     ruleEmail: ruleEmail.value + '',
     ruleType: ruleType.value

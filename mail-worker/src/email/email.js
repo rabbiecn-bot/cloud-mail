@@ -59,6 +59,14 @@ export async function email(message, env, ctx) {
 			return;
 		}
 
+		if (ruleType === settingConst.ruleType.RULE) {
+			const emails = ruleEmail.toLowerCase().split(',').map(item => item.trim()).filter(item => item !== '');
+			if (!emails.includes(message.to.toLowerCase())) {
+				message.setReject('Recipient not allowed');
+				return;
+			}
+		}
+
 		const userRow = await userService.selectById({ env: env }, account.userId);
 
 		if (account && userRow.email !== env.admin) {
@@ -163,17 +171,6 @@ export async function email(message, env, ctx) {
 		}
 
 		emailRow = await emailService.completeReceive({ env }, account ? emailConst.status.RECEIVE : emailConst.status.NOONE, emailRow.emailId);
-
-
-		if (ruleType === settingConst.ruleType.RULE) {
-
-			const emails = ruleEmail.split(',');
-
-			if (!emails.includes(message.to)) {
-				return;
-			}
-
-		}
 
 
 		if (tgBotStatus === settingConst.tgBotStatus.OPEN && tgChatId) {
