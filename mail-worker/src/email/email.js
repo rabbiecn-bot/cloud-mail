@@ -67,9 +67,9 @@ export async function email(message, env, ctx) {
 			}
 		}
 
-		const userRow = await userService.selectById({ env: env }, account.userId);
+		const userRow = account ? await userService.selectById({ env: env }, account.userId) : null;
 
-		if (account && userRow.email !== env.admin) {
+		if (account && userRow && userRow.email !== env.admin) {
 
 			let { banEmail, banEmailType, availDomain } = await roleService.selectByUserId({ env: env }, account.userId);
 
